@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """VTU Internyet Watcher: alerts via Telegram and/or Gmail when Free/Stipend internships open.
 
-Uses the full URL slug as the unique ID (because multiple internships share the same
-company ID prefix like 332- or 506-) and walks up to the full card container.
+Uses Playwright Chromium on the direct filtered URLs (?internshipType=Stipend and ?internshipType=Free),
+infinite-scrolls to load every card, keys items by full URL slug (not company ID prefix), and alerts on
+both new open listings and Under Scrutiny / Closed -> Apply Now transitions.
 """
 
 from __future__ import annotations
@@ -378,15 +379,20 @@ def fetch_with_requests(session: requests.Session) -> Dict[str, dict]:
     return all_items
 
 
-def scroll_to_load_all(page, max_scrolls: int = 8) -> None:
+def scroll_to_load_all(page, max_scrolls: int = 30) -> None:
     prev_count = 0
+    stable_rounds = 0
     for _ in range(max_scrolls):
         page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
-        page.wait_for_timeout(1200)
+        page.wait_for_timeout(1500)
         count = page.locator('a[href*="/internships/"]').count()
         if count <= prev_count:
-            break
-        prev_count = count
+            stable_rounds += 1
+            if stable_rounds >= 2:
+                break
+        else:
+            stable_rounds = 0
+            prev_count = count
 
 
 def fetch_with_playwright() -> Dict[str, dict]:
@@ -395,6 +401,11 @@ def fetch_with_playwright() -> Dict[str, dict]:
     except ImportError:
         log.error("Playwright is not installed. Run: pip install playwright && playwright install chromium")
         return {}
+
+    filter_urls = [
+        f"{DEFAULT_LIST_URL}?internshipType=Stipend",
+        f"{DEFAULT_LIST_URL}?internshipType=Free",
+    ]
 
     all_items: Dict[str, dict] = {}
     with sync_playwright() as p:
@@ -406,54 +417,27 @@ def fetch_with_playwright() -> Dict[str, dict]:
         )
         page = context.new_page()
 
-        try:
-            log.info("Playwright opening %s ...", DEFAULT_LIST_URL)
-            page.goto(DEFAULT_LIST_URL, wait_until="networkidle", timeout=REQUEST_TIMEOUT * 1000)
-        except PwTimeout:
-            log.warning("networkidle timed out; continuing with rendered DOM...")
-        except Exception as exc:
-            log.error("Playwright navigation failed: %s", exc)
-            browser.close()
-            return {}
-
-        try:
-            page.wait_for_selector('a[href*="/internships/"]', timeout=12000)
-        except PwTimeout:
-            pass
-
-        for page_num in range(1, MAX_PAGES + 1):
-            scroll_to_load_all(page)
-            html = page.content()
-            page_items = parse_listing_page(html)
-
-            if page_num == 1 and not page_items:
-                title = page.title()
-                body_sample = page.inner_text("body")[:300].replace("\n", " ")
-                link_count = page.locator("a").count()
-                log.warning(
-                    "Playwright found 0 /internships/ links. Title=%r | total_links=%d | Body=%r",
-                    title,
-                    link_count,
-                    body_sample,
-                )
-                break
-
-            new_on_page = {k: v for k, v in page_items.items() if k not in all_items}
-            all_items.update(page_items)
-            log.info("Playwright page %d: %d cards (%d new)", page_num, len(page_items), len(new_on_page))
-
-            if page_num > 1 and not new_on_page:
-                break
-
-            next_btn = page.locator('a[rel="next"], button:has-text("Next"), a:has-text("Next")').first
+        for target_url in filter_urls:
             try:
-                if next_btn.count() > 0 and next_btn.is_visible() and next_btn.is_enabled():
-                    next_btn.click(timeout=5000)
-                    page.wait_for_timeout(2000)
-                else:
-                    break
-            except Exception:
-                break
+                log.info("Playwright opening %s ...", target_url)
+                page.goto(target_url, wait_until="networkidle", timeout=REQUEST_TIMEOUT * 1000)
+            except PwTimeout:
+                log.warning("networkidle timed out on %s; continuing with DOM...", target_url)
+            except Exception as exc:
+                log.error("Playwright navigation failed for %s: %s", target_url, exc)
+                continue
+
+            try:
+                page.wait_for_selector('a[href*="/internships/"]', timeout=12000)
+            except PwTimeout:
+                log.warning("No /internships/ links found on %s", target_url)
+                continue
+
+            scroll_to_load_all(page)
+            page_items = parse_listing_page(page.content())
+            new_on_filter = {k: v for k, v in page_items.items() if k not in all_items}
+            all_items.update(page_items)
+            log.info("Loaded %d cards (%d new) from %s", len(page_items), len(new_on_filter), target_url)
 
         browser.close()
 
