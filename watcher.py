@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """VTU Internyet Watcher: alerts via Telegram and/or Gmail when Free/Stipend internships open.
 
-Uses Playwright Chromium automatically when the listings page requires JavaScript
-(or when USE_PLAYWRIGHT=true). Falls back to requests + BeautifulSoup otherwise.
+Uses the full URL slug as the unique ID (because multiple internships share the same
+company ID prefix like 332- or 506-) and walks up to the full card container.
 """
 
 from __future__ import annotations
@@ -177,6 +177,12 @@ def extract_field(text: str, label: str) -> str:
     return match.group(1).strip() if match else ""
 
 
+def title_from_slug(slug: str) -> str:
+    cleaned = re.sub(r"^\d+-", "", slug)
+    cleaned = cleaned.replace("-+-", " + ").replace("-", " ")
+    return re.sub(r"\s+", " ", cleaned).strip().title()
+
+
 def detect_status(text: str) -> str:
     lower = text.lower()
     if any(
@@ -203,34 +209,59 @@ def detect_status(text: str) -> str:
     return "unknown"
 
 
-def detect_type(text: str) -> str:
-    lower = text.lower()
-    if re.search(r"\bstipend\b", lower) and not re.search(r"\bno stipend\b", lower):
-        if re.search(r"\bfree\b", lower) and "internship type: free" in lower:
+def detect_type(lines: List[str], full_text: str) -> str:
+    for ln in lines[:6]:
+        tok = ln.strip().lower()
+        if tok == "stipend":
+            return "Stipend"
+        if tok == "free":
             return "Free"
-        return "Stipend"
+        if tok == "paid":
+            return "Paid"
+
+    lower = full_text.lower()
     if re.search(r"\bfees?\s*:?\s*₹?\s*[1-9]", lower) or "internship type: paid" in lower:
         return "Paid"
-    if re.search(r"\bfree\b", lower) or "internship type: free" in lower:
+    if re.search(r"\bstipend\s*:?\s*₹?\s*[1-9]", lower) or "internship type: stipend" in lower:
+        return "Stipend"
+    if "internship type: free" in lower:
+        return "Free"
+    if re.search(r"\bstipend\b", lower) and not re.search(r"\bno stipend\b", lower):
+        return "Stipend"
+    if re.search(r"\bfree\b", lower):
         return "Free"
     if re.search(r"\bpaid\b", lower):
         return "Paid"
     return "Unknown"
 
 
-def find_card_container(anchor) -> object:
+def unique_internship_slugs(node) -> set:
+    slugs = set()
+    for a in node.select('a[href*="/internships/"]'):
+        h = (a.get("href") or "").split("?")[0].split("#")[0].rstrip("/")
+        m = re.search(r"/internships/([^/]+)$", h)
+        if m:
+            slugs.add(m.group(1))
+    return slugs
+
+
+def find_card_container(anchor):
+    best = anchor
+    current_slugs = unique_internship_slugs(anchor)
     node = anchor
-    for _ in range(6):
+    for _ in range(7):
         parent = getattr(node, "parent", None)
         if parent is None:
             break
+        parent_slugs = unique_internship_slugs(parent)
+        if len(parent_slugs) > max(1, len(current_slugs)):
+            break
         text_len = len(parent.get_text(" ", strip=True))
-        if 120 <= text_len <= 2500:
-            return parent
-        if text_len > 2500:
-            return node
+        if text_len > 3500:
+            break
+        best = parent
         node = parent
-    return node
+    return best
 
 
 def parse_listing_page(html: str) -> Dict[str, dict]:
@@ -241,32 +272,44 @@ def parse_listing_page(html: str) -> Dict[str, dict]:
         href = (link.get("href") or "").strip()
         if not href or href.rstrip("/").endswith("/internships"):
             continue
-        match = re.search(r"/internships/(\d+)(?:-[^/?#]+)?", href)
+        clean_href = href.split("?")[0].split("#")[0].rstrip("/")
+        match = re.search(r"/internships/(\d+-[^/]+|\d+)$", clean_href)
         if not match:
             continue
 
         item_id = match.group(1)
-        full_url = urljoin(BASE_URL, href.split("?")[0].split("#")[0])
+        full_url = urljoin(BASE_URL, clean_href)
         card = find_card_container(link)
         raw_lines = [ln.strip() for ln in card.get_text("\n", strip=True).splitlines() if ln.strip()]
         card_text = "\n".join(raw_lines)
 
-        title = link.get_text(" ", strip=True)
-        if not title or title.lower() in ("apply now", "view details", "read more", "apply"):
-            for ln in raw_lines:
-                if ln.lower() not in (
-                    "free",
-                    "paid",
-                    "stipend",
-                    "apply now",
-                    "view details",
-                    "under scrutiny",
-                ):
+        title = ""
+        heading = card.select_one("h1, h2, h3, h4, h5")
+        if heading:
+            title = heading.get_text(" ", strip=True)
+        if not title:
+            link_text = link.get_text(" ", strip=True)
+            bad_prefix = (
+                "internship location:",
+                "work mode:",
+                "duration:",
+                "apply now",
+                "view details",
+                "read more",
+            )
+            if link_text and len(link_text) <= 140 and not link_text.lower().startswith(bad_prefix):
+                title = link_text
+        if not title:
+            for ln in raw_lines[:6]:
+                low = ln.lower()
+                if low not in ("free", "paid", "stipend", "under scrutiny") and not low.startswith(("at ", "internship location:")):
                     title = ln
                     break
+        if not title:
+            title = title_from_slug(item_id)
 
         company = ""
-        comp_match = re.search(r"\bat\s+([^\n]+)", card_text, flags=re.IGNORECASE)
+        comp_match = re.search(r"^at\s+([^\n]+)", card_text, flags=re.IGNORECASE | re.MULTILINE)
         if comp_match:
             company = comp_match.group(1).strip()
 
@@ -279,7 +322,7 @@ def parse_listing_page(html: str) -> Dict[str, dict]:
         location = extract_field(card_text, "Internship Location")
         mode = extract_field(card_text, "Work mode")
         duration = extract_field(card_text, "Duration")
-        item_type = detect_type(card_text)
+        item_type = detect_type(raw_lines, card_text)
         status = detect_status(card_text)
 
         existing = items.get(item_id)
@@ -335,6 +378,17 @@ def fetch_with_requests(session: requests.Session) -> Dict[str, dict]:
     return all_items
 
 
+def scroll_to_load_all(page, max_scrolls: int = 8) -> None:
+    prev_count = 0
+    for _ in range(max_scrolls):
+        page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
+        page.wait_for_timeout(1200)
+        count = page.locator('a[href*="/internships/"]').count()
+        if count <= prev_count:
+            break
+        prev_count = count
+
+
 def fetch_with_playwright() -> Dict[str, dict]:
     try:
         from playwright.sync_api import sync_playwright, TimeoutError as PwTimeout
@@ -368,6 +422,7 @@ def fetch_with_playwright() -> Dict[str, dict]:
             pass
 
         for page_num in range(1, MAX_PAGES + 1):
+            scroll_to_load_all(page)
             html = page.content()
             page_items = parse_listing_page(html)
 
