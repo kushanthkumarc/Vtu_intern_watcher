@@ -1,9 +1,6 @@
 name: VTU Internyet Watcher
 
 on:
-  schedule:
-    # Runs every 5 minutes in GitHub's cloud (laptop can stay off)
-    - cron: "*/5 * * * *"
   workflow_dispatch:
 
 permissions:
