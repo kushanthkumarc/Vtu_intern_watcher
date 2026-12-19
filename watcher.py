@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""VTU Internyet Watcher: alerts via Telegram and/or Gmail when Free/Stipend internships open."""
+"""VTU Internyet Watcher: alerts via Telegram and/or Gmail when Free/Stipend internships open.
+
+Uses Playwright Chromium automatically when the listings page requires JavaScript
+(or when USE_PLAYWRIGHT=true). Falls back to requests + BeautifulSoup otherwise.
+"""
 
 from __future__ import annotations
 
@@ -36,9 +40,9 @@ ALERT_EMAIL_TO = os.getenv("ALERT_EMAIL_TO", "").strip() or GMAIL_ADDRESS
 
 CHECK_INTERVAL_SECONDS = int(os.getenv("CHECK_INTERVAL_SECONDS", "180"))
 MAX_PAGES = int(os.getenv("MAX_PAGES", "10"))
-REQUEST_TIMEOUT = int(os.getenv("REQUEST_TIMEOUT", "25"))
+REQUEST_TIMEOUT = int(os.getenv("REQUEST_TIMEOUT", "30"))
+USE_PLAYWRIGHT = os.getenv("USE_PLAYWRIGHT", "auto").strip().lower()  # auto | true | false
 
-# Comma-separated lowercase filters. Leave empty to match everything.
 ALLOWED_TYPES = {
     x.strip().lower()
     for x in os.getenv("ALLOWED_TYPES", "free,stipend").split(",")
@@ -79,11 +83,7 @@ log = logging.getLogger("internyet-watcher")
 
 
 def escape_html(text: str) -> str:
-    return (
-        text.replace("&", "&amp;")
-        .replace("<", "&lt;")
-        .replace(">", "&gt;")
-    )
+    return text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
 
 def strip_html(html_text: str) -> str:
@@ -181,12 +181,7 @@ def detect_status(text: str) -> str:
     lower = text.lower()
     if any(
         phrase in lower
-        for phrase in (
-            "under scrutiny",
-            "scrutiny",
-            "pending approval",
-            "awaiting approval",
-        )
+        for phrase in ("under scrutiny", "scrutiny", "pending approval", "awaiting approval")
     ):
         return "scrutiny"
     if any(
@@ -224,9 +219,8 @@ def detect_type(text: str) -> str:
 
 
 def find_card_container(anchor) -> object:
-    """Walk up to the smallest ancestor that contains enough card text."""
     node = anchor
-    for _ in range(5):
+    for _ in range(6):
         parent = getattr(node, "parent", None)
         if parent is None:
             break
@@ -260,7 +254,14 @@ def parse_listing_page(html: str) -> Dict[str, dict]:
         title = link.get_text(" ", strip=True)
         if not title or title.lower() in ("apply now", "view details", "read more", "apply"):
             for ln in raw_lines:
-                if ln.lower() not in ("free", "paid", "stipend", "apply now", "view details", "under scrutiny"):
+                if ln.lower() not in (
+                    "free",
+                    "paid",
+                    "stipend",
+                    "apply now",
+                    "view details",
+                    "under scrutiny",
+                ):
                     title = ln
                     break
 
@@ -303,36 +304,118 @@ def parse_listing_page(html: str) -> Dict[str, dict]:
     return items
 
 
-def fetch_all_listings(session: requests.Session) -> Dict[str, dict]:
+def fetch_with_requests(session: requests.Session) -> Dict[str, dict]:
     all_items: Dict[str, dict] = {}
-    urls_to_try: List[str] = [DEFAULT_LIST_URL]
-    for page in range(2, MAX_PAGES + 1):
-        urls_to_try.append(f"{DEFAULT_LIST_URL}?page={page}")
-
-    for idx, url in enumerate(urls_to_try, start=1):
+    for page in range(1, MAX_PAGES + 1):
+        url = DEFAULT_LIST_URL if page == 1 else f"{DEFAULT_LIST_URL}?page={page}"
         try:
             resp = session.get(url, headers=HEADERS, timeout=REQUEST_TIMEOUT)
+            log.info("requests GET %s -> HTTP %s (%d bytes)", url, resp.status_code, len(resp.text))
             if resp.status_code != 200:
-                log.warning("HTTP %s for %s", resp.status_code, url)
                 break
         except requests.RequestException as exc:
-            log.warning("Request failed for %s: %s", url, exc)
+            log.warning("requests failed for %s: %s", url, exc)
             break
 
         page_items = parse_listing_page(resp.text)
-        if idx == 1 and not page_items:
-            log.warning("No internship links found on page 1. Page layout may have changed or require JS.")
+        if page == 1 and not page_items:
+            soup = BeautifulSoup(resp.text, "html.parser")
+            title_text = soup.title.get_text(strip=True) if soup.title else "(no title)"
+            sample_text = soup.get_text(" ", strip=True)[:240]
+            log.warning("requests found 0 cards. Title=%r | Sample=%r", title_text, sample_text)
             break
 
         new_on_page = {k: v for k, v in page_items.items() if k not in all_items}
         all_items.update(page_items)
-        log.info("Page %d: %d cards (%d new IDs)", idx, len(page_items), len(new_on_page))
-
-        if idx > 1 and not new_on_page:
+        log.info("requests page %d: %d cards (%d new)", page, len(page_items), len(new_on_page))
+        if page > 1 and not new_on_page:
             break
         time.sleep(0.8)
 
     return all_items
+
+
+def fetch_with_playwright() -> Dict[str, dict]:
+    try:
+        from playwright.sync_api import sync_playwright, TimeoutError as PwTimeout
+    except ImportError:
+        log.error("Playwright is not installed. Run: pip install playwright && playwright install chromium")
+        return {}
+
+    all_items: Dict[str, dict] = {}
+    with sync_playwright() as p:
+        browser = p.chromium.launch(headless=True)
+        context = browser.new_context(
+            user_agent=HEADERS["User-Agent"],
+            locale="en-US",
+            viewport={"width": 1366, "height": 900},
+        )
+        page = context.new_page()
+
+        try:
+            log.info("Playwright opening %s ...", DEFAULT_LIST_URL)
+            page.goto(DEFAULT_LIST_URL, wait_until="networkidle", timeout=REQUEST_TIMEOUT * 1000)
+        except PwTimeout:
+            log.warning("networkidle timed out; continuing with rendered DOM...")
+        except Exception as exc:
+            log.error("Playwright navigation failed: %s", exc)
+            browser.close()
+            return {}
+
+        try:
+            page.wait_for_selector('a[href*="/internships/"]', timeout=12000)
+        except PwTimeout:
+            pass
+
+        for page_num in range(1, MAX_PAGES + 1):
+            html = page.content()
+            page_items = parse_listing_page(html)
+
+            if page_num == 1 and not page_items:
+                title = page.title()
+                body_sample = page.inner_text("body")[:300].replace("\n", " ")
+                link_count = page.locator("a").count()
+                log.warning(
+                    "Playwright found 0 /internships/ links. Title=%r | total_links=%d | Body=%r",
+                    title,
+                    link_count,
+                    body_sample,
+                )
+                break
+
+            new_on_page = {k: v for k, v in page_items.items() if k not in all_items}
+            all_items.update(page_items)
+            log.info("Playwright page %d: %d cards (%d new)", page_num, len(page_items), len(new_on_page))
+
+            if page_num > 1 and not new_on_page:
+                break
+
+            next_btn = page.locator('a[rel="next"], button:has-text("Next"), a:has-text("Next")').first
+            try:
+                if next_btn.count() > 0 and next_btn.is_visible() and next_btn.is_enabled():
+                    next_btn.click(timeout=5000)
+                    page.wait_for_timeout(2000)
+                else:
+                    break
+            except Exception:
+                break
+
+        browser.close()
+
+    return all_items
+
+
+def fetch_all_listings(session: requests.Session) -> Dict[str, dict]:
+    if USE_PLAYWRIGHT == "true":
+        return fetch_with_playwright()
+    if USE_PLAYWRIGHT == "false":
+        return fetch_with_requests(session)
+
+    items = fetch_with_requests(session)
+    if items:
+        return items
+    log.info("Falling back to Playwright Chromium...")
+    return fetch_with_playwright()
 
 
 def matches_filters(item: dict) -> bool:
@@ -450,25 +533,19 @@ def run_check(session: requests.Session, notify_initial: bool = False) -> None:
 
 def main(argv: Optional[List[str]] = None) -> int:
     parser = argparse.ArgumentParser(description="Monitor VTU Internyet for Free/Stipend openings.")
-    parser.add_argument("--once", action="store_true", help="Run a single check and exit (for GitHub Actions/cron).")
-    parser.add_argument("--test-telegram", action="store_true", help="Send a test Telegram message and exit.")
-    parser.add_argument("--test-email", action="store_true", help="Send a test Gmail alert and exit.")
-    parser.add_argument("--test-all", action="store_true", help="Test all configured alert channels and exit.")
+    parser.add_argument("--once", action="store_true", help="Run a single check and exit.")
+    parser.add_argument("--test-telegram", action="store_true", help="Send a test Telegram message.")
+    parser.add_argument("--test-email", action="store_true", help="Send a test Gmail alert.")
+    parser.add_argument("--test-all", action="store_true", help="Test all configured channels.")
     args = parser.parse_args(argv)
 
     if args.test_telegram:
         return 0 if send_telegram("<b>VTU Internyet Watcher</b> test alert is working!") else 1
     if args.test_email:
-        return 0 if send_gmail(
-            "[VTU Internyet] Test Alert",
-            "<b>VTU Internyet Watcher</b> Gmail alert is working!",
-        ) else 1
+        return 0 if send_gmail("[VTU Internyet] Test Alert", "<b>VTU Internyet Watcher</b> Gmail alert is working!") else 1
     if args.test_all:
         tg_ok = send_telegram("<b>VTU Internyet Watcher</b> test alert is working!")
-        em_ok = send_gmail(
-            "[VTU Internyet] Test Alert",
-            "<b>VTU Internyet Watcher</b> Gmail alert is working!",
-        )
+        em_ok = send_gmail("[VTU Internyet] Test Alert", "<b>VTU Internyet Watcher</b> Gmail alert is working!")
         return 0 if (tg_ok or em_ok) else 1
 
     session = requests.Session()
