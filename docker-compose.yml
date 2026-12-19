@@ -1,0 +1,11 @@
+services:
+  internyet-watcher:
+    build: .
+    container_name: internyet-watcher
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - ./data:/data
+    environment:
+      - STATE_FILE=/data/seen.json

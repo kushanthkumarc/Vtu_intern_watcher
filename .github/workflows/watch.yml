@@ -1,0 +1,51 @@
+name: VTU Internyet Watcher
+
+on:
+  schedule:
+    # Runs every 5 minutes in GitHub's cloud (laptop can stay off)
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run watcher once
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          ALERT_EMAIL_TO: ${{ secrets.ALERT_EMAIL_TO }}
+          ALLOWED_TYPES: free,stipend
+          LOCATION_KEYWORDS: bengaluru,bangalore,remote,hybrid
+          INCLUDE_UNSPECIFIED_LOCATION: "true"
+          DOMAIN_KEYWORDS: ""
+          NOTIFY_ON_SCRUTINY: "false"
+          MAX_PAGES: "10"
+          STATE_FILE: seen.json
+        run: python watcher.py --once
+
+      - name: Commit updated state if changed
+        run: |
+          if [ -f seen.json ] && ! git diff --quiet seen.json 2>/dev/null; then
+            git config user.name "internyet-bot"
+            git config user.email "internyet-bot@users.noreply.github.com"
+            git add seen.json
+            git commit -m "chore: update seen internships" || true
+            git push || true
+          fi
