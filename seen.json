@@ -13620,5 +13620,47 @@
     "deadline": "2026-12-31",
     "url": "https://vtu.internyet.in/internships/267-data-engineer-analyst",
     "raw_snippet": "Free DATA Engineer Analyst at GRIDSPARK LABS LLP Internship Location: Belagavi Work mode: Hybrid Duration: 4 Months Data analytics -Shaping data- Shaping Business by interpreting data Job offer upto ₹ 200000 (per annum) post internship Apply by 2026-12-31 Under Scrutiny"
+  },
+  "259-cloud-computing-intern": {
+    "id": "259-cloud-computing-intern",
+    "title": "Cloud Computing Intern",
+    "company": "EtherX Innovations Pvt Ltd",
+    "type": "Free",
+    "status": "scrutiny",
+    "location": "Bengaluru Urban",
+    "mode": "Hybrid",
+    "duration": "3 Months",
+    "stipend_or_fee": "",
+    "deadline": "2026-12-10",
+    "url": "https://vtu.internyet.in/internships/259-cloud-computing-intern",
+    "raw_snippet": "Free Cloud Computing Intern at EtherX Innovations Pvt Ltd Internship Location: Bengaluru Urban Work mode: Hybrid Duration: 3 Months Join EtherX Innovations as a DevOps Engineer Intern and gain hands-on experience in CI/CD pipelines, containerization, cloud deployments, infrastructure automation, and monitoring of production-ready applications. Apply by 2026-12-10 Under Scrutiny"
+  },
+  "259-web-development-intern": {
+    "id": "259-web-development-intern",
+    "title": "Web Development Intern",
+    "company": "EtherX Innovations Pvt Ltd",
+    "type": "Free",
+    "status": "scrutiny",
+    "location": "Bengaluru Urban",
+    "mode": "Hybrid",
+    "duration": "3 Months",
+    "stipend_or_fee": "",
+    "deadline": "2026-12-31",
+    "url": "https://vtu.internyet.in/internships/259-web-development-intern",
+    "raw_snippet": "Free Web Development Intern at EtherX Innovations Pvt Ltd Internship Location: Bengaluru Urban Work mode: Hybrid Duration: 3 Months Join EtherX Innovations as a Full Stack Developer Intern and gain hands-on experience in building modern web applications using frontend and backend technologies, APIs, databases, and cloud deployment workflows. Apply by 2026-12-31 Under Scrutiny"
+  },
+  "259-software-development-intern": {
+    "id": "259-software-development-intern",
+    "title": "Software Development Intern",
+    "company": "EtherX Innovations Pvt Ltd",
+    "type": "Free",
+    "status": "scrutiny",
+    "location": "Bengaluru Urban",
+    "mode": "Hybrid",
+    "duration": "3 Months",
+    "stipend_or_fee": "",
+    "deadline": "2026-12-12",
+    "url": "https://vtu.internyet.in/internships/259-software-development-intern",
+    "raw_snippet": "Free Software Development Intern at EtherX Innovations Pvt Ltd Internship Location: Bengaluru Urban Work mode: Hybrid Duration: 3 Months Join EtherX Innovations as a Backend Developer Intern and gain hands-on experience in developing scalable server-side applications, secure APIs, cloud deployment, and database-driven backend services using modern development practices. Apply by 2026-12-12 Under Scrutiny"
   }
 }
