@@ -10672,14 +10672,14 @@
     "title": "Software Intern (BE/MTech)",
     "company": "SANRADIANCE TECHNOLOGIES BANGALORE PVT LIMITED",
     "type": "Free",
-    "status": "scrutiny",
+    "status": "open",
     "location": "Bengaluru Urban",
     "mode": "On-site (Offline)",
     "duration": "4 Months",
     "stipend_or_fee": "",
     "deadline": "2025-12-31",
     "url": "https://vtu.internyet.in/internships/1008-software-intern-bemtech",
-    "raw_snippet": "Free Software Intern (BE/MTech) at SANRADIANCE TECHNOLOGIES BANGALORE PVT LIMITED Internship Location: Bengaluru Urban Work mode: On-site (Offline) Duration: 4 Months We are hiring Sottware Interns to work on Enterprise IT,Cybersecurity,AI Projects Apply by 2025-12-31 Under Scrutiny"
+    "raw_snippet": "Free Software Intern (BE/MTech) at SANRADIANCE TECHNOLOGIES BANGALORE PVT LIMITED Internship Location: Bengaluru Urban Work mode: On-site (Offline) Duration: 4 Months We are hiring Sottware Interns to work on Enterprise IT,Cybersecurity,AI Projects Apply by 2025-12-31 Apply Now"
   },
   "2775-data-science-intern": {
     "id": "2775-data-science-intern",
@@ -19738,5 +19738,47 @@
     "deadline": "2026-07-31",
     "url": "https://vtu.internyet.in/internships/347-vlsi",
     "raw_snippet": "Free VLSI at MASTERVLSI Internship Location: Bengaluru Urban Work mode: Hybrid Duration: 3 Months VLSI Apply by 2026-07-31 Apply Now"
+  },
+  "1378-python-and-web-application-free": {
+    "id": "1378-python-and-web-application-free",
+    "title": "Python and Web Application Free",
+    "company": "Mindsetcraft Labs Pvt Ltd",
+    "type": "Free",
+    "status": "open",
+    "location": "Mysuru",
+    "mode": "Hybrid",
+    "duration": "3 Months",
+    "stipend_or_fee": "",
+    "deadline": "2026-12-31",
+    "url": "https://vtu.internyet.in/internships/1378-python-and-web-application-free",
+    "raw_snippet": "Free Python and Web Application Free at Mindsetcraft Labs Pvt Ltd Internship Location: Mysuru Work mode: Hybrid Duration: 3 Months Get trained on complete python, mysql, Flask, Html, Css, JavaScript. Apply by 2026-12-31 Apply Now"
+  },
+  "1378-embedded-systems-iot-mechatronics-robotics-free": {
+    "id": "1378-embedded-systems-iot-mechatronics-robotics-free",
+    "title": "Embedded Systems IOT Mechatronics Robotics Free",
+    "company": "Mindsetcraft Labs Pvt Ltd",
+    "type": "Free",
+    "status": "open",
+    "location": "Mysuru",
+    "mode": "Hybrid",
+    "duration": "3 Months",
+    "stipend_or_fee": "",
+    "deadline": "2026-12-31",
+    "url": "https://vtu.internyet.in/internships/1378-embedded-systems-iot-mechatronics-robotics-free",
+    "raw_snippet": "Free Embedded Systems IOT Mechatronics Robotics Free at Mindsetcraft Labs Pvt Ltd Internship Location: Mysuru Work mode: Hybrid Duration: 3 Months This hands-on internship equips engineering students with core skills at the intersection of hardware, software, and design. Students learn the fundamentals of Embedded Systems, IoT, and wireless communication protocols. It also covers Mech... Apply by 2026-12-31 Apply Now"
+  },
+  "1378-python-ai-ml-deeplearning-fullstack-ai-tools-free": {
+    "id": "1378-python-ai-ml-deeplearning-fullstack-ai-tools-free",
+    "title": "Python AI ML Deeplearning Fullstack AI Tools Free",
+    "company": "Mindsetcraft Labs Pvt Ltd",
+    "type": "Free",
+    "status": "open",
+    "location": "Mysuru",
+    "mode": "Hybrid",
+    "duration": "3 Months",
+    "stipend_or_fee": "",
+    "deadline": "2026-12-31",
+    "url": "https://vtu.internyet.in/internships/1378-python-ai-ml-deeplearning-fullstack-ai-tools-free",
+    "raw_snippet": "Free Python AI ML Deeplearning Fullstack AI Tools Free at Mindsetcraft Labs Pvt Ltd Internship Location: Mysuru Work mode: Hybrid Duration: 3 Months This comprehensive internship program equips industry ready skills spanning software engineering and intelligent systems. Apply by 2026-12-31 Apply Now"
   }
 }
