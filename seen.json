@@ -19920,5 +19920,33 @@
     "deadline": "2026-12-31",
     "url": "https://vtu.internyet.in/internships/7428-aiml-intern-1",
     "raw_snippet": "Free AIML Intern at SOFTFLIX Internship Location: Mysuru Work mode: Hybrid Duration: 3 Months A hands-on internship focused on Artificial Intelligence and Machine Learning, providing practical experience in developing AI/ML models, data analysis, model training, and implementing intelligent solutions to real-world problems using Pyt... Apply by 2026-12-31 Under Scrutiny"
+  },
+  "5087-data-science-and-machine-learning-1": {
+    "id": "5087-data-science-and-machine-learning-1",
+    "title": "Data Science and Machine Learning",
+    "company": "Sathvik Softech",
+    "type": "Free",
+    "status": "scrutiny",
+    "location": "Hubli",
+    "mode": "On-site (Offline)",
+    "duration": "3 Months",
+    "stipend_or_fee": "",
+    "deadline": "2026-12-31",
+    "url": "https://vtu.internyet.in/internships/5087-data-science-and-machine-learning-1",
+    "raw_snippet": "Free Data Science and Machine Learning at Sathvik Softech Internship Location: Hubli Work mode: On-site (Offline) Duration: 3 Months Gain practical experience in Data Science and Machine Learning using Python, with live coding classes and hands-on training on real-world datasets. Apply by 2026-12-31 Under Scrutiny"
+  },
+  "5087-advanced-ai-cloud-application-developer-intern": {
+    "id": "5087-advanced-ai-cloud-application-developer-intern",
+    "title": "Advanced AI & Cloud Application Developer Intern",
+    "company": "Sathvik Softech",
+    "type": "Free",
+    "status": "scrutiny",
+    "location": "Hubli",
+    "mode": "On-site (Offline)",
+    "duration": "3 Months",
+    "stipend_or_fee": "",
+    "deadline": "2026-12-31",
+    "url": "https://vtu.internyet.in/internships/5087-advanced-ai-cloud-application-developer-intern",
+    "raw_snippet": "Free Advanced AI & Cloud Application Developer Intern at Sathvik Softech Internship Location: Hubli Work mode: On-site (Offline) Duration: 3 Months Join our engineering team to architect and deploy intelligent, cloud-native applications. This role focuses on integrating advanced machine learning models (GenAI, LLMs) into scalable cloud infrastructures like AWS or Azure. Apply by 2026-12-31 Under Scrutiny"
   }
 }
