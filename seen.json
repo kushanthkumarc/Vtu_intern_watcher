@@ -19976,5 +19976,33 @@
     "deadline": "2026-12-31",
     "url": "https://vtu.internyet.in/internships/4382-data-analytics-intern",
     "raw_snippet": "Free Data Analytics Intern at Artallur Technologies India LLP Internship Location: Belagavi Work mode: On-site (Offline) Duration: 4 Months A 4-month on-site internship at ATIL's Belagavi office: analyse real advertising and sales data with SQL and Python, and build the dashboards and reports our team works from. Job offer upto ₹ 360000 (per annum) post internship Apply by 2026-12-31 Under Scrutiny"
+  },
+  "649-embedded-system-for-radar-applications": {
+    "id": "649-embedded-system-for-radar-applications",
+    "title": "Embedded system for Radar Applications",
+    "company": "Sri Shasha Prayathi Technologies",
+    "type": "Free",
+    "status": "scrutiny",
+    "location": "Mangalore",
+    "mode": "On-site (Offline)",
+    "duration": "6 Months",
+    "stipend_or_fee": "",
+    "deadline": "2026-12-31",
+    "url": "https://vtu.internyet.in/internships/649-embedded-system-for-radar-applications",
+    "raw_snippet": "Free Embedded system for Radar Applications at Sri Shasha Prayathi Technologies Internship Location: Mangalore Work mode: On-site (Offline) Duration: 6 Months Signal Processing and Embedded System for Radar Applications internship focuses on developing radar algorithms and implementing them on embedded platforms for real-time detection, tracking, and data analysis. Job offer upto ₹ 0 (per annum) post internship Apply by 2026-12-31 Under Scrutiny"
+  },
+  "649-signal-processing-and-software-development-for-radar-applications": {
+    "id": "649-signal-processing-and-software-development-for-radar-applications",
+    "title": "Signal Processing and Software Development for Radar Applications",
+    "company": "Sri Shasha Prayathi Technologies",
+    "type": "Free",
+    "status": "scrutiny",
+    "location": "Dakshina Kannada",
+    "mode": "On-site (Offline)",
+    "duration": "4 Months",
+    "stipend_or_fee": "",
+    "deadline": "2026-01-23",
+    "url": "https://vtu.internyet.in/internships/649-signal-processing-and-software-development-for-radar-applications",
+    "raw_snippet": "Free Signal Processing and Software Development for Radar Applications at Sri Shasha Prayathi Technologies Internship Location: Dakshina Kannada Work mode: On-site (Offline) Duration: 4 Months This internship focused on the development and implementation of signal processing algorithms and software frameworks for radar applications. The work involved designing and validating radar processing chains using Verilog for hardware acce... Apply by 2026-01-23 Under Scrutiny"
   }
 }
