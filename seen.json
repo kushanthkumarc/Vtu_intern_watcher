@@ -19948,5 +19948,33 @@
     "deadline": "2026-12-31",
     "url": "https://vtu.internyet.in/internships/5087-advanced-ai-cloud-application-developer-intern",
     "raw_snippet": "Free Advanced AI & Cloud Application Developer Intern at Sathvik Softech Internship Location: Hubli Work mode: On-site (Offline) Duration: 3 Months Join our engineering team to architect and deploy intelligent, cloud-native applications. This role focuses on integrating advanced machine learning models (GenAI, LLMs) into scalable cloud infrastructures like AWS or Azure. Apply by 2026-12-31 Under Scrutiny"
+  },
+  "4382-ui-developer-intern": {
+    "id": "4382-ui-developer-intern",
+    "title": "UI Developer Intern",
+    "company": "Artallur Technologies India LLP",
+    "type": "Free",
+    "status": "scrutiny",
+    "location": "Belagavi",
+    "mode": "On-site (Offline)",
+    "duration": "4 Months",
+    "stipend_or_fee": "",
+    "deadline": "2026-12-31",
+    "url": "https://vtu.internyet.in/internships/4382-ui-developer-intern",
+    "raw_snippet": "Free UI Developer Intern at Artallur Technologies India LLP Internship Location: Belagavi Work mode: On-site (Offline) Duration: 4 Months A 4-month on-site internship at ATIL's Belagavi office: build and polish the screens of a live software product with HTML, CSS and JavaScript. Apply by 2026-12-31 Under Scrutiny"
+  },
+  "4382-data-analytics-intern": {
+    "id": "4382-data-analytics-intern",
+    "title": "Data Analytics Intern",
+    "company": "Artallur Technologies India LLP",
+    "type": "Free",
+    "status": "scrutiny",
+    "location": "Belagavi",
+    "mode": "On-site (Offline)",
+    "duration": "4 Months",
+    "stipend_or_fee": "",
+    "deadline": "2026-12-31",
+    "url": "https://vtu.internyet.in/internships/4382-data-analytics-intern",
+    "raw_snippet": "Free Data Analytics Intern at Artallur Technologies India LLP Internship Location: Belagavi Work mode: On-site (Offline) Duration: 4 Months A 4-month on-site internship at ATIL's Belagavi office: analyse real advertising and sales data with SQL and Python, and build the dashboards and reports our team works from. Job offer upto ₹ 360000 (per annum) post internship Apply by 2026-12-31 Under Scrutiny"
   }
 }
