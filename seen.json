@@ -6836,14 +6836,14 @@
     "title": "Software Engineer - Intern",
     "company": "ABHIMO TECHNOLOGIES PRIVATE LIMITED",
     "type": "Free",
-    "status": "scrutiny",
+    "status": "open",
     "location": "Mangalore",
     "mode": "On-site (Offline)",
     "duration": "4 Months",
     "stipend_or_fee": "",
     "deadline": "2026-12-31",
     "url": "https://vtu.internyet.in/internships/383-software-engineer-intern",
-    "raw_snippet": "Free Software Engineer - Intern at ABHIMO TECHNOLOGIES PRIVATE LIMITED Internship Location: Mangalore Work mode: On-site (Offline) Duration: 4 Months Software Engineer Intern Apply by 2026-12-31 Under Scrutiny"
+    "raw_snippet": "Free Software Engineer - Intern at ABHIMO TECHNOLOGIES PRIVATE LIMITED Internship Location: Mangalore Work mode: On-site (Offline) Duration: 4 Months Software Engineer Intern Apply by 2026-12-31 Apply Now"
   },
   "10322-geoai-full-stack-intern": {
     "id": "10322-geoai-full-stack-intern",
@@ -8465,9 +8465,9 @@
     "mode": "Hybrid",
     "duration": "4 Months",
     "stipend_or_fee": "",
-    "deadline": "2026-09-30",
+    "deadline": "2026-12-31",
     "url": "https://vtu.internyet.in/internships/3715-technology-and-data-analytics-internship",
-    "raw_snippet": "Free Technology and Data Analytics Internship at RAMA INNOVATIONS AND CREATIONS Internship Location: Bengaluru Urban Work mode: Hybrid Duration: 4 Months This internship provides hands-on exposure to technology-driven projects involving data analysis, software development, and automation. Interns will apply academic concepts to real-world problem statements under guided mentorship. Apply by 2026-09-30 Under Scrutiny"
+    "raw_snippet": "Free Technology and Data Analytics Internship at RAMA INNOVATIONS AND CREATIONS Internship Location: Bengaluru Urban Work mode: Hybrid Duration: 4 Months This internship provides hands-on exposure to technology-driven projects involving data analysis, software development, and automation. Interns will apply academic concepts to real-world problem statements under guided mentorship. Apply by 2026-12-31 Under Scrutiny"
   },
   "1010-intern-devops-and-cloud-computing": {
     "id": "1010-intern-devops-and-cloud-computing",
@@ -20186,5 +20186,19 @@
     "deadline": "2026-12-31",
     "url": "https://vtu.internyet.in/internships/1094-mern-stack",
     "raw_snippet": "Free MERN STACK at TECHNOTHARANGA SOLUTIONS PRIVATE LIMITED Internship Location: Tumkur Work mode: On-site (Offline) Duration: 6 Months Full Stack web development using MERN technologies Apply by 2026-12-31 Under Scrutiny"
+  },
+  "383-software-engineer-full-stack-engineer": {
+    "id": "383-software-engineer-full-stack-engineer",
+    "title": "Software Engineer - Full Stack Engineer",
+    "company": "ABHIMO TECHNOLOGIES PRIVATE LIMITED",
+    "type": "Free",
+    "status": "open",
+    "location": "Mangalore",
+    "mode": "On-site (Offline)",
+    "duration": "4 Months",
+    "stipend_or_fee": "",
+    "deadline": "2026-12-31",
+    "url": "https://vtu.internyet.in/internships/383-software-engineer-full-stack-engineer",
+    "raw_snippet": "Free Software Engineer - Full Stack Engineer at ABHIMO TECHNOLOGIES PRIVATE LIMITED Internship Location: Mangalore Work mode: On-site (Offline) Duration: 4 Months Software Engineer - Full stack Apply by 2026-12-31 Apply Now"
   }
 }
