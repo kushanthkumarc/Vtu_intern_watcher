@@ -16389,9 +16389,9 @@
     "mode": "Hybrid",
     "duration": "3 Months",
     "stipend_or_fee": "",
-    "deadline": "2027-01-02",
+    "deadline": "2027-01-11",
     "url": "https://vtu.internyet.in/internships/10556-full-stack-development-intern",
-    "raw_snippet": "Free Full-Stack Development Intern at Codespace Solutions Internship Location: Karaikal Work mode: Hybrid Duration: 3 Months End-to-end internship covering frontend, backend, databases, and deployment workflows. Apply by 2027-01-02 Apply Now"
+    "raw_snippet": "Free Full-Stack Development Intern at Codespace Solutions Internship Location: Karaikal Work mode: Hybrid Duration: 3 Months End-to-end internship covering frontend, backend, databases, and deployment workflows. Apply by 2027-01-11 Apply Now"
   },
   "10556-ui-ux-design-intern": {
     "id": "10556-ui-ux-design-intern",
@@ -16403,9 +16403,9 @@
     "mode": "Hybrid",
     "duration": "3 Months",
     "stipend_or_fee": "",
-    "deadline": "2027-01-03",
+    "deadline": "2027-01-11",
     "url": "https://vtu.internyet.in/internships/10556-ui-ux-design-intern",
-    "raw_snippet": "Free UI/UX Design Intern at Codespace Solutions Internship Location: Karaikal Work mode: Hybrid Duration: 3 Months Creative internship focused on designing intuitive, user-friendly digital interfaces and user experiences. Apply by 2027-01-03 Apply Now"
+    "raw_snippet": "Free UI/UX Design Intern at Codespace Solutions Internship Location: Karaikal Work mode: Hybrid Duration: 3 Months Creative internship focused on designing intuitive, user-friendly digital interfaces and user experiences. Apply by 2027-01-11 Apply Now"
   },
   "6760-ui-ux-design-internship": {
     "id": "6760-ui-ux-design-internship",
@@ -22034,5 +22034,33 @@
     "deadline": "2027-01-11",
     "url": "https://vtu.internyet.in/internships/734-developer-and-qa-intern",
     "raw_snippet": "Free Developer and QA Intern at iRecMan Software Services LLP Internship Location: Mysuru Work mode: Hybrid Duration: 4 Months Responsible for developing, testing, and maintaining software applications while ensuring quality, functionality, and performance through comprehensive testing and defect resolution. Apply by 2027-01-11 Apply Now"
+  },
+  "1450-ai-engineer-intern": {
+    "id": "1450-ai-engineer-intern",
+    "title": "AI Engineer Intern",
+    "company": "Continum",
+    "type": "Stipend",
+    "status": "open",
+    "location": "Bengaluru Urban",
+    "mode": "On-site (Offline)",
+    "duration": "4 Months",
+    "stipend_or_fee": "AI Engineer Intern",
+    "deadline": "2026-12-31",
+    "url": "https://vtu.internyet.in/internships/1450-ai-engineer-intern",
+    "raw_snippet": "Stipend AI Engineer Intern at Continum Internship Location: Bengaluru Urban Work mode: On-site (Offline) Duration: 4 Months Stipend (Per Month): ₹10,000 - ₹15,000 We're looking for an AI Engineer Intern who enjoys building things, experimenting with new technologies, and turning ideas into working products. Job offer upto ₹ 6 (per annum) post internship Apply by 2026-12-31 Apply Now"
+  },
+  "1450-ui-ux": {
+    "id": "1450-ui-ux",
+    "title": "UI/UX",
+    "company": "Continum",
+    "type": "Free",
+    "status": "open",
+    "location": "Bengaluru Urban",
+    "mode": "Hybrid",
+    "duration": "3 Months",
+    "stipend_or_fee": "",
+    "deadline": "2026-02-04",
+    "url": "https://vtu.internyet.in/internships/1450-ui-ux",
+    "raw_snippet": "Free UI/UX at Continum Internship Location: Bengaluru Urban Work mode: Hybrid Duration: 3 Months Hands on UI UX internship focused on real product design, user research, and shipping live experiences. Apply by 2026-02-04 Apply Now"
   }
 }
