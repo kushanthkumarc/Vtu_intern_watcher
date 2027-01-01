@@ -13841,9 +13841,9 @@
     "mode": "Hybrid",
     "duration": "4 Months",
     "stipend_or_fee": "",
-    "deadline": "2026-01-31",
+    "deadline": "2027-01-11",
     "url": "https://vtu.internyet.in/internships/229-gen-ai-developer",
-    "raw_snippet": "Free Gen AI Developer at Alar Innovations Pvt Ltd Internship Location: Udupi Work mode: Hybrid Duration: 4 Months Generative AI model applications Apply by 2026-01-31 Apply Now"
+    "raw_snippet": "Free Gen AI Developer at Alar Innovations Pvt Ltd Internship Location: Udupi Work mode: Hybrid Duration: 4 Months Generative AI model applications Apply by 2027-01-11 Apply Now"
   },
   "234-data-science-and-machine-learning-intern": {
     "id": "234-data-science-and-machine-learning-intern",
@@ -22104,5 +22104,19 @@
     "deadline": "2027-01-04",
     "url": "https://vtu.internyet.in/internships/12007-stringstack-forward-deployed-ai-assisted-software-engineer-hybrid-free-csr-irp",
     "raw_snippet": "Free Stringstack - Forward Deployed AI Assisted Software Engineer - hybrid - FREE: (CSR)IRP at StringStack Internship Location: Bengaluru Urban Work mode: Hybrid Duration: 4 Months A 3 months structured internship program focusing on Software Development (Python, SQL, DSA, and project-based application development) with professional communication coaching and industry-relevant projects. Apply by 2027-01-04 Apply Now"
+  },
+  "13233-verification-intern-reliframe-reliability-engineering": {
+    "id": "13233-verification-intern-reliframe-reliability-engineering",
+    "title": "Verification Intern – ReliFrame (Reliability Engineering)",
+    "company": "Aadeepra Rail Assure Private Limited",
+    "type": "Stipend",
+    "status": "open",
+    "location": "Bengaluru Urban",
+    "mode": "Hybrid",
+    "duration": "4 Months",
+    "stipend_or_fee": "Verification Intern – ReliFrame (Reliability Engineering)",
+    "deadline": "2027-01-04",
+    "url": "https://vtu.internyet.in/internships/13233-verification-intern-reliframe-reliability-engineering",
+    "raw_snippet": "Stipend Verification Intern – ReliFrame (Reliability Engineering) at Aadeepra Rail Assure Private Limited Internship Location: Bengaluru Urban Work mode: Hybrid Duration: 4 Months Stipend (Per Month): ₹9,000 Full-time remote internship verifying ReliFrame's reliability predictions against MIL-HDBK-217F, IEC 61709 and SR-332, using Excel and commercial tools. Strong electrical and electronic component fundamentals required. ₹9,000/month, 4 Jan t... Apply by 2027-01-04 Apply Now"
   }
 }
